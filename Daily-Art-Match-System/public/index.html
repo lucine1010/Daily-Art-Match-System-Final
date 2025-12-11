@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Daily Art Match (AIC)</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <h1>Daily Art Match</h1>
+    <p class="tagline">Find a work that fits your mood.</p>
+  </header>
+
+  <!-- View 1: single question -->
+  <section id="view-home" class="view active" aria-labelledby="q-title">
+    <h2 id="q-title" class="center">What do you feel like seeing today?</h2>
+    <div class="choices">
+      <button class="chip" data-topic="portraits">Portraits</button>
+      <button class="chip" data-topic="landscapes">Landscapes</button>
+      <button class="chip" data-topic="stilllife">Still Life</button>
+      <button class="chip" data-topic="flowers">Flowers</button>
+      <button class="chip" data-topic="modern">Modern Art</button>
+      <button class="chip surprise" data-topic="surprise">Surprise me ✨</button>
+    </div>
+    <div class="home-actions">
+      <button id="home-another" class="btn">Show Another</button>
+    </div>
+    
+  </section>
+
+  <!-- View 2: topic grid -->
+<section id="view-grid" class="view" aria-labelledby="grid-title">
+  <div class="grid-header">
+    <h2 id="grid-title">Today’s Pick: <span id="grid-topic"></span></h2>
+    <button id="btn-another" class="btn" aria-label="Show another batch">Show another</button>
+  </div>
+  <div id="grid" class="grid" role="list"></div>
+
+  <div class="grid-actions">
+    <button id="btn-back1" class="link-btn" aria-label="Back to topics">← Change Topic</button>
+    <button id="btn-favs-view" class="link-btn" aria-label="View favourites">❤ View favourites</button>
+  </div>
+</section>
+
+<!-- View 4: favourites -->
+<section id="view-favourites" class="view" aria-labelledby="fav-title">
+  <button id="btn-back3" class="link-btn" aria-label="Back to results">← Back to Results</button>
+  <br><br>
+  <h2 id="fav-title">Your favourites</h2>
+  <p id="fav-empty" class="muted">
+    You haven’t saved any artworks yet. Tap the heart on a card to add one.
+  </p>
+  <div id="fav-grid" class="grid" role="list"></div>
+</section>
+
+
+  <!-- View 3: artwork detail -->
+  <section id="view-detail" class="view" aria-labelledby="detail-title">
+    <button id="btn-back2" class="link-btn" aria-label="Back to results">← Back to Results</button>
+    <br><br>
+    <h2 id="detail-title"></h2>
+    <div class="detail">
+      <div class="detail-media" id="detail-media" aria-live="polite"></div>
+      <div class="detail-meta">
+        <div class="meta-row"><span>Artist</span><strong id="d-artist"></strong></div>
+        <div class="meta-row"><span>Date</span><strong id="d-date"></strong></div>
+        <div class="meta-row"><span>Medium</span><strong id="d-medium"></strong></div>
+        <div class="tags" id="d-tags"></div>
+      </div>
+    </div>
+    <p id="d-desc" class="desc"></p>
+    <p class="source-link">
+      <a id="d-aic" target="_blank" rel="noopener">View on AIC →</a>
+    </p>
+  </section>
+
+  <footer class="site-footer">
+    Data and images from the Art Institute of Chicago (AIC) API. Images are public domain where noted by AIC.
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

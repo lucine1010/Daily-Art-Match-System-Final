@@ -1,0 +1,411 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root{
+  --bg:#f7f9ff;
+  --card:#fff;
+  --ink:#222;
+  --muted:#6b7280;
+  --brand:#9ad3a6;          /* minty cute */
+  --accent:#ffd98e;         /* honey */
+  --pill:#eef2ff;
+  --radius:18px;
+  --shadow:0 12px 28px rgba(0,0,0,.08);
+}
+*{box-sizing:border-box;font-family:"Inter","Ideal Sans",ui-sans-serif,system-ui,Segoe UI,Roboto,Arial}
+body{margin:0;font:16px/1.5 "Inter","Ideal Sans",ui-sans-serif,system-ui,Segoe UI,Roboto,Arial;color:var(--ink);background:var(--bg)}
+h1,h2{margin:0 0 .5rem}
+.center{text-align:center}
+.site-header{padding:28px 20px;text-align:center}
+.tagline{margin:.25rem 0 0;color:var(--muted)}
+.view{display:none;max-width:1100px;margin:0 auto;padding:16px 20px 32px}
+.view.active{display:block}
+
+.choices{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));max-width:720px;margin:20px auto}
+.chip{
+  padding:14px 18px;border:0;border-radius:999px;background:var(--card);box-shadow:var(--shadow);
+  cursor:pointer;font-weight:600
+}
+.chip:hover{transform:translateY(-1px);}
+
+.grid-header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:4px 0 12px}
+.btn{
+  padding:10px 16px;border:0;border-radius:999px;background:var(--brand);font-weight:700;cursor:pointer;
+  box-shadow:var(--shadow)
+}
+.link-btn{
+  margin:20px 0 0;
+  /*background:var(--card);*/
+  background:#ddd0f0;
+  border:0;
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  color:var(--ink);
+  cursor:pointer;
+  padding:12px 20px;
+  font-size:14px;
+  font-weight:600;
+  transition:transform 0.2s ease, box-shadow 0.2s ease;
+  display:inline-block;
+  text-decoration:none;
+}
+.link-btn:hover{
+  transform:translateY(-2px);
+  box-shadow:0 8px 20px rgba(0,0,0,.12);
+  color:var(--ink);
+}
+
+.grid{
+  display:grid;
+  gap:20px;
+  grid-template-columns:repeat(3,1fr);
+  max-width:900px;
+  margin:0 auto;
+  justify-items:center;
+}
+.card{
+  background:var(--card);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  overflow:hidden;
+  cursor:pointer;
+  width:100%;
+  max-width:280px;
+  transition:transform 0.2s ease, box-shadow 0.2s ease;
+}
+.card:hover{
+  transform:translateY(-4px);
+  box-shadow:0 16px 32px rgba(0,0,0,.12);
+}
+.card .media{
+  aspect-ratio:4/3;
+  background:#eaeffd;
+  display:grid;
+  place-items:center;
+  position:relative;
+}
+.card .media .image-placeholder{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  height:100%;
+  color:#999;
+  font-size:12px;
+  background:#f5f5f5;
+  border:1px dashed #ddd;
+  border-radius:8px;
+}
+.card img{width:100%;height:100%;object-fit:cover}
+.card .body{
+  padding:16px;
+  min-height:80px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+}
+.card .title{
+  font-weight:700;
+  margin:0 0 8px;
+  font-size:14px;
+  line-height:1.3;
+  display:-webkit-box;
+  -webkit-line-clamp:2;
+  line-clamp:2;
+  -webkit-box-orient:vertical;
+  overflow:hidden;
+}
+.card .sub{
+  color:var(--muted);
+  margin:0;
+  font-size:12px;
+  line-height:1.2;
+}
+
+/* 卡片底部的操作区（放爱心） */
+.card-actions{
+  margin-top: 8px;
+  display: flex;
+  justify-content: flex-start;
+}
+
+/* 爱心按钮本身 */
+.fav-btn{
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s ease, transform 0.1s ease;
+}
+
+.fav-btn:hover{
+  background: rgba(0,0,0,0.04);
+  transform: translateY(-1px);
+}
+
+/* 爱心图标大小 */
+.fav-btn .heart-icon{
+  width: 20px;
+  height: 20px;
+  display: block;
+}
+
+
+.detail{
+  display:grid;
+  gap:24px;
+  grid-template-columns:320px 1fr;
+  background:var(--card);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  padding:24px;
+  margin-bottom:24px;
+}
+.detail-media{aspect-ratio:1/1;background:#eaeffd;display:grid;place-items:center;border-radius:12px;overflow:hidden}
+.detail-media img{width:100%;height:100%;object-fit:contain}
+.meta-row{
+  display:flex;
+  justify-content:space-between;
+  gap:16px;
+  padding:12px 16px;
+  background:#f6f7fb;
+  border-radius:12px;
+  margin:0 0 12px;
+  font-size:14px;
+}
+.meta-row span{
+  color:#666;
+  font-weight:500;
+}
+.meta-row strong{
+  color:#222;
+  font-weight:600;
+}
+.tags{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
+.tag{
+  background:var(--card);
+  border:0;
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  padding:8px 16px;
+  font-size:13px;
+  font-weight:500;
+  color:var(--ink);
+  cursor:default;
+  transition:transform 0.2s ease, box-shadow 0.2s ease;
+}
+.tag:hover{
+  transform:translateY(-1px);
+  box-shadow:0 8px 20px rgba(0,0,0,.1);
+}
+.desc{
+  margin:16px 0 0;
+  line-height:1.6;
+  color:#333;
+}
+.desc-paragraph{
+  margin-bottom:16px;
+  text-align:justify;
+  font-size:15px;
+  line-height:1.7;
+}
+.desc-paragraph:last-child{
+  margin-bottom:0;
+}
+.additional-info{
+  font-size:14px;
+  color:#666;
+  font-style:italic;
+  border-left:3px solid #e0e0e0;
+  padding-left:12px;
+  margin-top:8px;
+}
+.source-link{
+  margin-top:16px;
+}
+.source-link a{
+  background:var(--card);
+  border:0;
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  color:var(--ink);
+  cursor:pointer;
+  padding:12px 20px;
+  font-size:14px;
+  font-weight:600;
+  transition:transform 0.2s ease, box-shadow 0.2s ease;
+  display:inline-block;
+  text-decoration:none;
+}
+.source-link a:hover{
+  transform:translateY(-2px);
+  box-shadow:0 8px 20px rgba(0,0,0,.12);
+  color:var(--ink);
+}
+/* 详情页标题样式 */
+#detail-title{
+  font-size:28px;
+  font-weight:700;
+  margin:0 0 24px 0;
+  line-height:1.2;
+  color:#222;
+}
+
+.site-footer{padding:24px 20px;text-align:center;color:var(--muted)}
+@media (max-width:720px){
+  .detail{grid-template-columns:1fr}
+  #detail-title{font-size:24px}
+}
+
+
+.home-actions { display:flex; justify-content:center; margin-top:16px; }
+#home-another.btn { padding:10px 16px; }
+/* —— 首页网格：两行三列，整体居中 —— */
+#view-home .choices{
+  /* 居中容器 */
+  max-width: 780px;              /* 3 列 * 240px + 间距 */
+  margin: 16px auto 0;
+  display: grid;
+  grid-template-columns: repeat(3, 240px);  /* 固定三列 */
+  grid-auto-rows: auto;
+  justify-content: center;       /* 整体居中 */
+  align-items: center;
+  gap: 28px 28px;                /* 行/列间距 */
+}
+
+/* 按钮外观统一：宽度一致、内容居中 */
+#view-home .chip{
+  width: 240px;                  /* 跟网格列宽一致 */
+  height: 56px;
+  padding: 0 16px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;           /* 文案水平+垂直居中 */
+  font-weight: 700;
+}
+
+/* “Show another” 独立一行、居中 */
+.home-actions{
+  margin-top: 24px;
+  display: flex;
+  justify-content: center;
+}
+#home-another.btn{
+  min-width: 180px;
+  height: 48px;
+  border-radius: 999px;
+}
+
+/* 响应式：窄屏改成两列，避免挤压 */
+@media (max-width: 860px){
+  #view-home .choices{
+    grid-template-columns: repeat(2, 220px);
+    gap: 20px;
+  }
+  #view-home .chip{ width: 220px; }
+}
+@media (max-width: 520px){
+  #view-home .choices{
+    grid-template-columns: 1fr;         /* 超窄：一列 */
+    max-width: 320px;
+  }
+  #view-home .chip{ width: 100%; }
+}
+
+/* 艺术品网格响应式设计 */
+@media (max-width: 768px){
+  .grid{
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    max-width: 600px;
+  }
+}
+@media (max-width: 480px){
+  .grid{
+    grid-template-columns: 1fr;
+    gap: 16px;
+    max-width: 300px;
+  }
+}
+
+
+.card .media{
+  width: 100%;
+  aspect-ratio: 4 / 3;       
+  background: var(--card, #f6f7fb);
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+
+.card img{
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.card-actions{
+  margin-top: 8px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.fav-btn{
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  padding: 6px;
+  border-radius: 999px;
+  transition: background 0.2s ease, transform 0.1s ease;
+}
+
+.fav-btn:hover{
+  background: rgba(0,0,0,0.04);
+  transform: translateY(-1px);
+}
+
+.heart-icon{
+  width: 20px;
+  height: 20px;
+  display: block;
+}
+
+/* --- Favourites view --- */
+
+.grid-actions{
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  margin-top:16px;
+}
+
+@media (max-width:600px){
+  .grid-actions{
+    flex-direction:column;
+    align-items:stretch;
+  }
+}
+
+.muted{
+  color:var(--muted);
+  font-size:14px;
+}
+
+/* favourites heart button */
+.fav-btn{
+  margin-top:8px;
+  padding:4px 8px;
+  border-radius:999px;
+  border:0;
+  background:transparent;
+  cursor:pointer;
+}
+
+.heart-icon{
+  width:20px;
+  height:20px;
+  display:block;
+}
